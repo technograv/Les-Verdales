@@ -1,33 +1,35 @@
 {
-  "name": "airbnb-rental-optimizer",
+  "name": "les-verdales-optimizer",
   "version": "1.0.0",
-  "description": "Application d'optimisation et réservation directe pour location Airbnb",
+  "description": "Application d'optimisation et réservation directe pour Les Verdales - Villa 16 personnes",
   "main": "server/index.js",
   "scripts": {
     "dev": "concurrently \"npm run server:dev\" \"npm run client:dev\"",
     "server:dev": "nodemon server/index.js",
+    "server": "node server/index.js",
     "client:dev": "cd client && npm run dev",
     "build": "cd client && npm run build",
     "start": "node server/index.js",
     "install:all": "npm install && cd client && npm install"
   },
   "dependencies": {
-    "express": "^4.18.2",
+    "axios": "^1.6.0",
+    "bcryptjs": "^2.4.3",
+    "cheerio": "^1.1.2",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
-    "pg": "^8.11.3",
-    "bcryptjs": "^2.4.3",
-    "jsonwebtoken": "^9.0.2",
-    "node-cron": "^3.0.3",
-    "axios": "^1.6.0",
-    "stripe": "^14.5.0",
-    "nodemailer": "^6.9.7",
-    "moment": "^2.29.4",
+    "express": "^4.18.2",
     "helmet": "^7.1.0",
-    "rate-limiter-flexible": "^3.0.8"
+    "jsonwebtoken": "^9.0.2",
+    "moment": "^2.29.4",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^6.9.7",
+    "pg": "^8.11.3",
+    "rate-limiter-flexible": "^3.0.6",
+    "stripe": "^14.5.0"
   },
   "devDependencies": {
-    "nodemon": "^3.0.1",
-    "concurrently": "^8.2.2"
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.0.1"
   }
 }

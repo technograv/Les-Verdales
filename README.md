@@ -1,6 +1,8 @@
-# Application d'Optimisation Airbnb
+# Les Verdales - Application d'Optimisation Airbnb
 
-Application complète pour l'optimisation et la gestion de locations saisonnières avec réservation directe, synchronisation multi-plateformes et tarification dynamique.
+Application complète pour l'optimisation et la gestion de la location de prestige "Les Verdales" avec réservation directe, synchronisation multi-plateformes et tarification dynamique.
+
+Villa exceptionnelle de 16 personnes avec piscine privée, située dans un environnement calme et verdoyant.
 
 ## 🎯 Fonctionnalités Principales
 
@@ -258,6 +260,6 @@ Pour toute question ou assistance :
 
 ---
 
-**Villa Direct** - *Location de prestige sans commission*
+**Les Verdales** - *Villa de prestige sans commission*
 
-Transformez votre gestion locative avec une technologie de pointe ! 🚀
+Transformez la gestion de votre location avec une technologie de pointe ! 🚀

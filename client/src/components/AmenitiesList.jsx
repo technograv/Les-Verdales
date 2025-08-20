@@ -1,6 +1,6 @@
 import { 
   Wifi, Car, Waves, Wind, Utensils, Tv, Coffee, 
-  Washing, ShowerHead, Home, Trees, Shield,
+  Droplets, ShowerHead, Home, Trees, Shield,
   Users, Bed, Bath, Sun, Mountain, Gamepad2
 } from 'lucide-react'
 
@@ -21,7 +21,7 @@ const AmenitiesList = () => {
         { icon: Utensils, name: 'Cuisine équipée', description: 'Électroménager haut de gamme' },
         { icon: Coffee, name: 'Machine à café', description: 'Nespresso et cafetière filtre' },
         { icon: Users, name: 'Salle à manger', description: 'Table pour 16 personnes' },
-        { icon: Washing, name: 'Lave-vaisselle', description: 'Deux lave-vaisselle professionnels' }
+        { icon: Droplets, name: 'Lave-vaisselle', description: 'Deux lave-vaisselle professionnels' }
       ]
     },
     {
@@ -37,7 +37,7 @@ const AmenitiesList = () => {
       category: 'Confort et services',
       items: [
         { icon: Bed, name: '8 chambres', description: 'Lits queen/king size, literie haut de gamme' },
-        { icon: Washing, name: 'Buanderie', description: 'Lave-linge et sèche-linge' },
+        { icon: Droplets, name: 'Buanderie', description: 'Lave-linge et sèche-linge' },
         { icon: Shield, name: 'Sécurité', description: 'Système d\'alarme et coffre-fort' },
         { icon: Trees, name: 'Jardin paysager', description: 'Parc privé de 2000m² avec barbecue' }
       ]

@@ -5,9 +5,9 @@ const pool = require('../config/database');
 class CompetitorAnalysisService {
   constructor() {
     this.scrapers = {
-      airbnb: this.scrapeAirbnbListing.bind(this),
-      booking: this.scrapeBookingListing.bind(this),
-      vrbo: this.scrapeVrboListing.bind(this)
+      airbnb: this.scrapeAirbnbListing ? this.scrapeAirbnbListing.bind(this) : null,
+      booking: this.scrapeBookingListing ? this.scrapeBookingListing.bind(this) : null,
+      vrbo: this.scrapeVrboListing ? this.scrapeVrboListing.bind(this) : null
     };
     
     // Headers pour éviter la détection de bot

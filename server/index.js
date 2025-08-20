@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
+const path = require('path');
 const { RateLimiterMemory } = require('rate-limiter-flexible');
 require('dotenv').config();
 
@@ -8,7 +9,14 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Configuration de sécurité
-app.use(helmet());
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "cross-origin" },
+  crossOriginEmbedderPolicy: false,
+  contentSecurityPolicy: false // Désactiver pour développement local
+}));
+
+// Servir les fichiers statiques
+app.use('/static', express.static(path.join(__dirname, 'public')));
 
 // Configuration du rate limiting
 const rateLimiter = new RateLimiterMemory({
@@ -30,9 +38,22 @@ app.use(async (req, res, next) => {
 
 // Configuration CORS
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:3001',
-  credentials: true
+  origin: [
+    'http://localhost:3001',
+    'http://127.0.0.1:3001',
+    process.env.FRONTEND_URL
+  ].filter(Boolean),
+  credentials: false, // Désactiver les credentials pour éviter les warnings de partitionnement
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
 }));
+
+// Headers supplémentaires pour éviter les warnings de partitionnement
+app.use((req, res, next) => {
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  res.setHeader('Cross-Origin-Embedder-Policy', 'unsafe-none');
+  next();
+});
 
 // Middleware pour parser le JSON (sauf pour les webhooks Stripe)
 app.use('/api/reservations/webhook', express.raw({type: 'application/json'}));
@@ -61,13 +82,28 @@ app.get('/health', (req, res) => {
   });
 });
 
+// Route favicon
+app.get('/favicon.ico', (req, res) => {
+  res.setHeader('Content-Type', 'image/x-icon');
+  res.setHeader('Cache-Control', 'public, max-age=31536000');
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.sendFile(path.join(__dirname, 'public', 'favicon.ico'));
+});
+
 // Route par défaut
 app.get('/', (req, res) => {
-  res.json({ 
-    message: 'API Optimisation Airbnb',
-    version: '1.0.0',
-    documentation: '/api/docs'
-  });
+  // Si c'est une requête depuis un navigateur, servir la page HTML
+  const acceptHeader = req.get('Accept') || '';
+  if (acceptHeader.includes('text/html')) {
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  } else {
+    // Pour les API calls, retourner JSON
+    res.json({ 
+      message: 'API Optimisation Airbnb',
+      version: '1.0.0',
+      documentation: '/api/docs'
+    });
+  }
 });
 
 // Gestion des erreurs 404
