@@ -65,12 +65,14 @@ const reservationsRoutes = require('./routes/reservations');
 const propertiesRoutes = require('./routes/properties');
 const analyticsRoutes = require('./routes/analytics');
 const syncRoutes = require('./routes/sync');
+const icalRoutes = require('./routes/ical');
 
 // Routes API
 app.use('/api/reservations', reservationsRoutes);
 app.use('/api/properties', propertiesRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/sync', syncRoutes);
+app.use('/api/ical', icalRoutes);
 
 // Route de santé
 app.get('/health', (req, res) => {

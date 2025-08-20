@@ -15,6 +15,7 @@ import OccupancyChart from '../components/admin/OccupancyChart'
 import CompetitorAnalysis from '../components/admin/CompetitorAnalysis'
 import PricingSettings from '../components/admin/PricingSettings'
 import RecentActivity from '../components/admin/RecentActivity'
+import CalendarSync from '../components/admin/CalendarSync'
 
 /**
  * Dashboard administrateur pour la gestion et l'analyse de la propriété
@@ -76,8 +77,9 @@ const AdminDashboard = () => {
   // Onglets du dashboard
   const tabs = [
     { id: 'overview', label: 'Vue d\'ensemble', icon: BarChart3 },
+    { id: 'calendar', label: 'Calendrier', icon: Calendar },
     { id: 'revenue', label: 'Revenus', icon: DollarSign },
-    { id: 'occupancy', label: 'Occupation', icon: Calendar },
+    { id: 'occupancy', label: 'Occupation', icon: PieChart },
     { id: 'competitors', label: 'Concurrence', icon: Target },
     { id: 'pricing', label: 'Tarification', icon: TrendingUp },
     { id: 'settings', label: 'Paramètres', icon: Settings }
@@ -239,6 +241,11 @@ const AdminDashboard = () => {
               </div>
             )}
           </div>
+        )}
+
+        {/* Onglet Calendrier */}
+        {activeTab === 'calendar' && (
+          <CalendarSync propertyId={propertyId} />
         )}
 
         {/* Onglet Revenus */}
